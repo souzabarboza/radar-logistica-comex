@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<title>Radar Logística &amp; Comex</title>
+<style>
+:root{
+  --bg:#0b1220; --bg2:#111a2e; --card:#141f38; --card2:#182643;
+  --line:#243354; --line2:#2f4370;
+  --tx:#e8edf7; --tx2:#a3b1cc; --tx3:#6f809f;
+  --ac:#4d9fff; --ac2:#7ab8ff;
+  --g:#2fbf71; --y:#e8b33a; --r:#e8654a; --p:#9b7bef; --t:#2bb8b0;
+  --sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 70px}
+
+/* ---------- HEADER ---------- */
+header{
+  background:linear-gradient(160deg,#132043 0%,#0b1220 70%);
+  border-bottom:1px solid var(--line);
+  padding:30px 0 24px;margin-bottom:26px;
+}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  width:46px;height:46px;border-radius:12px;flex:none;
+  background:linear-gradient(140deg,var(--ac),#2b6fd6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;box-shadow:0 4px 14px rgba(77,159,255,.35);
+}
+h1{font-size:24px;font-weight:680;letter-spacing:-.4px;line-height:1.15}
+.sub{color:var(--tx2);font-size:13.5px;margin-top:2px}
+.dt{text-align:right}
+.dt .d1{font-size:13px;color:var(--ac2);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.dt .d2{font-size:19px;font-weight:600;margin-top:1px}
+.dt .d3{font-size:12px;color:var(--tx3);margin-top:3px}
+
+/* ---------- KPIs ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin:0 0 18px}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;position:relative;overflow:hidden;
+}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac)}
+.kpi.g::before{background:var(--g)} .kpi.y::before{background:var(--y)}
+.kpi.r::before{background:var(--r)} .kpi.t::before{background:var(--t)}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--tx3);font-weight:600}
+.kpi .v{font-size:23px;font-weight:680;margin:5px 0 1px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:11.5px;color:var(--tx2);line-height:1.35}
+.up{color:var(--g)} .dn{color:var(--r)} .fl{color:var(--y)}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky;top:0;z-index:50;background:rgba(11,18,32,.93);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  padding:11px 0;margin:0 0 24px;
+}
+.navin{max-width:1180px;margin:0 auto;padding:0 22px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.tab{
+  background:var(--card);border:1px solid var(--line);color:var(--tx2);
+  padding:6px 13px;border-radius:20px;font-size:12.5px;font-weight:560;
+  cursor:pointer;transition:.15s;white-space:nowrap;font-family:inherit;
+}
+.tab:hover{border-color:var(--line2);color:var(--tx)}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#06101f;font-weight:640}
+.srch{
+  margin-left:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:6px 14px;color:var(--tx);font-size:12.5px;
+  width:190px;font-family:inherit;outline:none;transition:.15s;
+}
+.srch:focus{border-color:var(--ac);width:230px}
+.srch::placeholder{color:var(--tx3)}
+
+/* ---------- SECTIONS ---------- */
+section{margin-bottom:34px;scroll-margin-top:70px}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.sh h2{font-size:17px;font-weight:660;letter-spacing:-.2px}
+.sh .ic{font-size:17px}
+.sh .ct{margin-left:auto;font-size:11.5px;color:var(--tx3);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:13px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:15px 17px;transition:.16s;display:flex;flex-direction:column;
+}
+.card:hover{background:var(--card2);border-color:var(--line2);transform:translateY(-1px);box-shadow:var(--sh)}
+.card .top{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.badge{
+  font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+  padding:3px 8px;border-radius:5px;
+}
+.b-nac{background:rgba(77,159,255,.15);color:var(--ac2)}
+.b-int{background:rgba(43,184,176,.15);color:#5fd4cd}
+.b-tec{background:rgba(155,123,239,.15);color:#b79ff5}
+.b-fin{background:rgba(47,191,113,.15);color:#5fd692}
+.b-leg{background:rgba(232,179,58,.15);color:#f0c96b}
+.b-tra{background:rgba(232,101,74,.15);color:#f28a71}
+.b-est{background:rgba(163,177,204,.15);color:var(--tx2)}
+.imp{font-size:10px;color:var(--r);font-weight:700;letter-spacing:.5px}
+.card h3{font-size:14.5px;font-weight:620;line-height:1.35;margin-bottom:6px;letter-spacing:-.1px}
+.card p{font-size:13px;color:var(--tx2);line-height:1.5;flex:1}
+.card .ft{display:flex;align-items:center;gap:8px;margin-top:11px;padding-top:9px;border-top:1px solid var(--line);font-size:11.5px}
+.card .src{color:var(--tx3);font-weight:560}
+.card a{margin-left:auto;color:var(--ac);text-decoration:none;font-weight:600;white-space:nowrap}
+.card a:hover{color:var(--ac2);text-decoration:underline}
+
+/* ---------- AGENDA ---------- */
+.ag{display:flex;flex-direction:column;gap:9px}
+.ev{
+  display:flex;gap:14px;align-items:center;background:var(--card);
+  border:1px solid var(--line);border-radius:11px;padding:12px 16px;transition:.16s;
+}
+.ev:hover{background:var(--card2);border-color:var(--line2)}
+.ev.now{border-color:rgba(47,191,113,.45);background:rgba(47,191,113,.06)}
+.ev .dbox{
+  flex:none;width:68px;text-align:center;background:var(--bg2);
+  border:1px solid var(--line);border-radius:9px;padding:6px 2px;
+}
+.ev.now .dbox{border-color:rgba(47,191,113,.4)}
+.ev .dbox .dd{font-size:16px;font-weight:700;line-height:1.1;letter-spacing:-.3px}
+.ev .dbox .mm{font-size:10px;text-transform:uppercase;color:var(--tx3);font-weight:700;letter-spacing:.7px}
+.ev .info{flex:1;min-width:0}
+.ev .info h4{font-size:14px;font-weight:620;margin-bottom:2px}
+.ev .info p{font-size:12.5px;color:var(--tx2)}
+.ev .tag{
+  flex:none;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  padding:3px 9px;border-radius:5px;background:rgba(163,177,204,.12);color:var(--tx2);
+}
+.ev.now .tag{background:rgba(47,191,113,.18);color:#5fd692}
+.ev a.lk{color:var(--ac);text-decoration:none;font-size:12px;font-weight:600;flex:none}
+.ev a.lk:hover{text-decoration:underline}
+
+/* ---------- CURSOS ---------- */
+.cur{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 16px;transition:.16s}
+.cc:hover{background:var(--card2);border-color:var(--line2)}
+.cc .inst{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--p);margin-bottom:4px}
+.cc h4{font-size:13.5px;font-weight:620;margin-bottom:5px;line-height:1.35}
+.cc p{font-size:12.5px;color:var(--tx2);line-height:1.45;margin-bottom:9px}
+.cc a{color:var(--ac);text-decoration:none;font-size:12px;font-weight:600}
+.cc a:hover{text-decoration:underline}
+
+/* ---------- FONTES ---------- */
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px}
+.fnt{
+  display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
+  border-radius:9px;padding:10px 13px;text-decoration:none;color:var(--tx);transition:.16s;
+}
+.fnt:hover{background:var(--card2);border-color:var(--ac);transform:translateX(2px)}
+.fnt .fi{font-size:15px;flex:none}
+.fnt .fn{display:block;font-size:12.5px;font-weight:580;line-height:1.25}
+.fnt .fd{display:block;font-size:10.5px;color:var(--tx3);margin-top:1px}
+
+footer{
+  margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--tx3);font-size:11.5px;line-height:1.6;
+}
+.empty{padding:34px;text-align:center;color:var(--tx3);font-size:13.5px;
+  border:1px dashed var(--line);border-radius:12px}
+.hide{display:none !important}
+@media(max-width:640px){
+  .hd{flex-direction:column;align-items:flex-start}
+  .dt{text-align:left}
+  .srch{margin-left:0;width:100%}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+<header>
+  <div class="wrap" style="padding-bottom:0">
+    <div class="hd">
+      <div class="brand">
+        <div class="logo">📦</div>
+        <div>
+          <h1>Radar Logística &amp; Comex</h1>
+          <div class="sub">Briefing diário · Rodrigo Barboza · Coordenação de Operações</div>
+        </div>
+      </div>
+      <div class="dt">
+        <div class="d1">Edição de hoje</div>
+        <div class="d2">terça-feira, 10 de novembro de 2026</div>
+        <div class="d3">Atualizado às 08h00 (Brasília) · dias úteis</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" style="padding-bottom:0">
+
+  <div class="kpis">
+    <div class="kpi r">
+      <div class="k">Frete marítimo (WCI 40′)</div>
+      <div class="v dn">US$ 4.389*</div>
+      <div class="n">*mantido — leitura da semana encerrada em 5/11 (queda de 1% sobre 29/out); sem leitura nova até quinta 12/11 (Drewry publica só às quintas, com circulação na imprensa na sexta) e ainda sem segunda fonte batendo para confirmar número diferente</div>
+    </div>
+    <div class="kpi t">
+      <div class="k">Frete aéreo China → Brasil</div>
+      <div class="v up">US$ 11,40/kg</div>
+      <div class="n">+11,8% no mês · faixa acima de 1.000 kg, destino Guarulhos (GRU) — SINO Shipping Lane Tracker, edição de novembro/2026 (publicada 3/11). Não é índice de mercado público como o Freightos (que só cobre China-EUA/Europa): trate como estimativa indicativa de agente de carga, não como benchmark de contrato</div>
+    </div>
+    <div class="kpi r">
+      <div class="k">Dólar comercial</div>
+      <div class="v up">R$ 5,5140</div>
+      <div class="n">alta de 0,24% no pregão de 9/11 (era R$5,5041 em 6/11) · Brent mantido em US$98,24 (4/11, sem leitura mais nova confirmada) · Selic mantida em 13,75% a.a., sem nova reunião do Copom até 8-9/12</div>
+    </div>
+    <div class="kpi g">
+      <div class="k">Canal do Panamá · calado</div>
+      <div class="v fl">49,0 pés</div>
+      <div class="n">33 trânsitos/dia (10 Neopanamax + 23 Panamax) vigentes desde 15/10 pelo advisory ADV-36-2026 da ACP — sem advisory mais novo sobre calado até 10/11</div>
+    </div>
+    <div class="kpi g">
+      <div class="k">Balança comercial · ano</div>
+      <div class="v up">+US$ 71,04 bi</div>
+      <div class="n">acumulado até outubro/2026 (+34,1% sobre 2025), reconfirmado — maior superávit de outubro desde 1989 (US$9,318 bi no mês), ainda sem leitura semanal de novembro</div>
+    </div>
+  </div>
+
+</div>
+
+<nav>
+  <div class="navin">
+    <button class="tab on" data-f="all">Tudo</button>
+    <button class="tab" data-f="nac">🇧🇷 Nacional</button>
+    <button class="tab" data-f="int">🌎 Internacional &amp; Comex</button>
+    <button class="tab" data-f="tec">⚙️ Tecnologia</button>
+    <button class="tab" data-f="fin">💰 Finanças</button>
+    <button class="tab" data-f="leg">⚖️ Legislação</button>
+    <button class="tab" data-f="tra">🚛 Transporte</button>
+    <button class="tab" data-f="est">📊 Estoque</button>
+    <input class="srch" id="q" type="search" placeholder="Buscar no radar…">
+  </div>
+</nav>
+
+<div class="wrap">
+  <div id="feed"></div>
+
+  <section id="agenda">
+    <div class="sh"><span class="ic">📅</span><h2>Feiras e eventos</h2><span class="ct">próximos 12 meses</span></div>
+    <div class="ag" id="ag"></div>
+  </section>
+
+  <section id="cursos">
+    <div class="sh"><span class="ic">🎓</span><h2>Cursos e treinamentos</h2><span class="ct">capacitação da equipe</span></div>
+    <div class="cur" id="cur"></div>
+  </section>
+
+  <section id="fontes">
+    <div class="sh"><span class="ic">🔗</span><h2>Fontes monitoradas</h2><span class="ct">consulta direta</span></div>
+    <div class="fg" id="fg"></div>
+  </section>
+
+  <footer>
+    <strong style="color:var(--tx2)">Radar Logística &amp; Comex</strong> — painel gerado automaticamente a partir de fontes públicas do setor.
+    Atualização automática de segunda a sexta, às 08h00 (horário de Brasília).<br>
+    Valores de frete e balança comercial são indicativos e devem ser confirmados na fonte antes de decisões contratuais.
+  </footer>
+</div>
+
+<script>
+/* ====== DADOS DA EDIÇÃO — substituir diariamente ====== */
+const SECOES = [
+  {id:"destaques", ic:"⭐", nome:"Destaques do dia"},
+  {id:"nacional",  ic:"🇧🇷", nome:"Logística nacional"},
+  {id:"comex",     ic:"🌎", nome:"Comércio exterior & mercado internacional"},
+  {id:"regulacao", ic:"⚖️", nome:"Legislação e regulação"},
+  {id:"tecno",     ic:"⚙️", nome:"Tecnologia e operação"},
+  {id:"estoque",   ic:"📊", nome:"Estoque e armazenagem"}
+];
+
+const NOTICIAS = [
+  {s:"destaques", c:"leg", imp:1, t:"ANTT confirma que prazo de 30 dias úteis para pagar frete vale também para contratos antigos", d:"O Comunicado Geral Suroc 1/2026 esclarece que o prazo de 30 dias úteis para quitação do frete (TACs, ETCs, CTCs e subcontratações) se aplica também a contratos firmados antes da Lei 15.485/2026, com o período de adaptação de 90 dias já encerrado em 4/11 e multa de R$10.500 por descumprimento. Revise agora todos os contratos de frete vigentes — não só os novos — e ajuste o fluxo de pagamento, pois a cobrança retroativa já está em vigor.", f:"Mundo Logística (Comunicado Geral Suroc nº 1/2026, ANTT)", u:"https://mundologistica.com.br/noticias/antt-esclarece-prazo-de-30-dias-uteis-para-pagamento-do-frete", dt:"06/nov"},
+  {s:"destaques", c:"leg", imp:1, t:"Fim da escala 6x1 também reduz jornada de motoristas de carga, a partir de 16/12", d:"A Emenda Constitucional 141/2026 corta a jornada semanal de 44 para 42 horas a partir de 16/12/2026 (e para 40h em 16/12/2027), sem isentar motoristas profissionais e mantendo as regras da Lei 13.103/2015. Inicie já o levantamento de escalas da frota própria e terceirizada e o cálculo de custo de adequação — a nova jornada entra em vigor em menos de 40 dias.", f:"Mundo Logística (com dados do SETCESP), EC 141/2026", u:"https://mundologistica.com.br/noticias/o-que-muda-para-motoristas-com-fim-da-escala-6x1", dt:"09/nov"},
+  {s:"destaques", c:"int", imp:1, t:"Hapag-Lloyd aplica GRI de US$1.000 por contêiner da Ásia/Oriente Médio para a América do Norte a partir de 1/dez", d:"A Hapag-Lloyd confirmou GRI/GRA de US$1.000 por contêiner do Subcontinente Indiano, Paquistão e Oriente Médio para a América do Norte, válido para gate-in a partir de 1/12, além de PSS de US$500 em reefers Paquistão-Golfo Arábico e US$400/TEU em rotas Ásia-Oceania-Gana. Quem embarca nessas rotas deve antecipar o gate-in antes de 1/12 ou já reprecificar o booking com o novo recargo.", f:"India Seatrade News", u:"https://indiaseatradenews.com/hapag-lloyd-announces-new-surcharges-and-rate-increases-on-multiple-trade-routes/", dt:"09/nov"},
+
+  {s:"nacional", c:"fin", imp:0, t:"Pavimento ruim das rodovias gera R$6,3 bi/ano em diesel extra, aponta Pesquisa CNT 2026", d:"A Pesquisa CNT de Rodovias 2026 estima consumo excedente de cerca de 1,02 bilhão de litros de diesel (R$6,3 bi/ano) por pavimento ruim ou péssimo em 16,4% da malha avaliada, com 3.119 pontos críticos (+45,3% no ano) e custo operacional 31,8% maior nos trechos inadequados. Reprovisione o item diesel do frete nas rotas com trechos mal avaliados pela CNT e priorize negociar frete-piso nesses corredores antes de fechar contratos longos.", f:"Mundo Logística (Pesquisa CNT de Rodovias 2026)", u:"https://mundologistica.com.br/noticias/problemas-pavimentos-custo-diesel-pesquisa-cnt-rodovias", dt:"09/nov"},
+  {s:"nacional", c:"tra", imp:0, t:"ANTT nega ampliação de pátio da Rumo em Americana (SP); Transnordestina perde trecho em Alagoas", d:"referência — A Diretoria da ANTT rejeitou o recurso da Rumo Malha Paulista para ampliar o pátio de cruzamento de Americana (SP), e foi publicado o 14º termo aditivo retirando 13,466 km da Transnordestina em Arapiraca (AL); a Trensurb abriu pregão para portões automatizados em 9 estações, com disputa em 18/11. Quem depende da capacidade de pátio da Rumo em Americana deve assumir que não haverá expansão de curto prazo e replanejar janelas de cruzamento ferroviário na região.", f:"Diário do Transporte (Deliberação ANTT nº 309/2026; Pregão Trensurb nº 120/2026)", u:"https://diariodotransporte.com.br/2026/11/04/ferrovias-antt-nega-ampliacao-da-rumo-em-sao-paulo-transnordestina-tem-trecho-retirado-de-contrato-em-alagoas-e-trensurb-prepara-obras-em-nove-estacoes/", dt:"04/nov"},
+  {s:"nacional", c:"nac", imp:0, t:"Plano Nacional de Logística 2050 mantém rodovia como eixo dominante, sem cronograma setorial definido", d:"tendência — O PNL 2050 mantém o rodoviário em 12 dos 31 eixos prioritários, com estimativa de R$734 bi em investimento privado e R$490,5 bi público, mas ainda sem cronograma específico para rodovias, dependendo de planos setoriais futuros. Trate isso como sinalização de médio/longo prazo — sem ação imediata — mas acompanhe a publicação dos planos setoriais antes de assumir qualquer alívio de capacidade rodoviária no curto prazo.", f:"Mundo Logística", u:"https://mundologistica.com.br/noticias/pnl-2050-futuro-da-infraestrutura-transporte-rodoviario-de-cargas", dt:"05/nov"},
+
+  {s:"comex", c:"fin", imp:0, t:"Balança comercial tem maior superávit de outubro desde 1989, com US$9,32 bi no mês", d:"O Mdic/Secex confirmou superávit de US$9,32 bi em outubro/2026 (+39,4% sobre outubro/2025), com exportações de US$31,51 bi (+20%) e importações de US$24,82 bi (+14,8%), impulsionadas por forte alta de combustíveis importados (+86,8% em valor). Reavalie o fluxo de caixa cambial e provisione possível pressão de custo em insumos combustíveis/energéticos importados no curto prazo.", f:"Agência Brasil / Diário de Pernambuco", u:"https://www.diariodepernambuco.com.br/economia/2026/11/11728546-balanca-comercial-tem-maior-superavit-para-outubro-desde-1989.html", dt:"06/nov"},
+  {s:"comex", c:"int", imp:0, t:"Exportações para os EUA saltam 87% em outubro mesmo com tarifaço; vendas à China caem 5,3%", d:"Nos dados Secex de outubro/2026, as exportações aos EUA subiram 87% (para US$4,316 bi), gerando déficit bilateral de US$788 milhões por maior volume de importações americanas (+28,6%); já as vendas à China caíram 5,3% (para US$8,586 bi). Quem exporta para os EUA deve checar se o pico é sazonal/antecipação de pedidos antes de novo corte tarifário, e quem depende da China deve reavaliar essa exposição diante da desaceleração.", f:"Agência Estado / Diário de Pernambuco", u:"https://www.diariodepernambuco.com.br/economia/2026/11/11728546-balanca-comercial-tem-maior-superavit-para-outubro-desde-1989.html", dt:"06/nov"},
+  {s:"comex", c:"int", imp:0, t:"MDIC espera proposta dos EUA sobre redução do tarifaço brasileiro ainda esta semana", d:"O ministro Márcio Elias Rosa (MDIC) afirmou que o Brasil espera receber nesta semana (9 a 13/11) um documento dos EUA indicando setores com possível redução do tarifaço hoje de até 37,5% sobre produtos brasileiros (25% por concorrência desleal + 12,5% por alegação de trabalho forçado). Mantenha simulação de cenários de corte parcial e evite antecipar contratos de longo prazo com os EUA até a proposta ser formalizada.", f:"Mercado&Consumo", u:"https://mercadoeconsumo.com.br/04/11/2026/economia/marcio-elias-governo-dos-eua-deve-encaminhar-proposta-sobre-tarifas-ate-a-proxima-semana/", dt:"04/nov"},
+  {s:"comex", c:"int", imp:0, t:"Hapag-Lloyd e CMA CGM lançam sobretaxas de até US$2.000/contêiner para Ásia-África e Golfo Arábico", d:"Além do GRI da Hapag-Lloyd, a CMA CGM anunciou RRI03 de US$1.000 (20') / US$2.000 (40'/45') da Costa Oeste do Canadá para Golfo Arábico/Mar Vermelho e Subcontinente Indiano, efetiva 3/12, mais PSS de US$400-500/TEU em rotas Ásia-África entre 10 e 15/11. Quem fecha contrato nessas lanes deve renegociar antes da vigência de dezembro ou do início da sobretaxa já nesta semana.", f:"India Seatrade News", u:"https://indiaseatradenews.com/cma-cgm-announces-new-asia-africa-surcharges-and-rate-increases-for-canadian-exports/", dt:"09/nov"},
+  {s:"comex", c:"int", imp:0, t:"Armadores buscam garantia informal dos houthis para cruzar o Mar Vermelho, sem validade legal", d:"Operadores de ao menos um porta-contêineres (Zhong Cheng Chang Ling) obtiveram garantia informal via o canal houthi HOCC para transitar o Bab el-Mandeb, prática sem reconhecimento legal segundo autoridades marítimas; a maioria dos armadores continua desviando pelo Cabo da Boa Esperança. Mantenha o desvio pelo Cabo como cenário-base de prazo e bunker — não aposte em reabertura iminente do Mar Vermelho.", f:"India Seatrade News", u:"https://indiaseatradenews.com/shipping-companies-seek-houthi-assurances-amid-rising-red-sea-security-risks/", dt:"07/nov"},
+  {s:"comex", c:"int", imp:0, t:"Iraque fecha entendimento com os EUA para retomar exportação de petróleo por rota alternativa a Ormuz", d:"O Iraque anunciou entendimento com os EUA para escoar petróleo do Golfo Pérsico por faixa de navegação próxima a Omã, após exportações caírem a 2,65 milhões bpd em setembro e já recuperando para 3,5 milhões bpd em outubro, com perdas acumuladas de US$60 bi. Fretadores de cargas iraquianas devem monitorar antes de fixar frete afretado, já que o número de navios autorizados na nova rota ainda não foi definido.", f:"gCaptain (Reuters)", u:"https://gcaptain.com/iraq-has-reached-understandings-with-us-to-allow-oil-exports-through-hormuz/", dt:"08/nov"},
+  {s:"comex", c:"int", imp:0, t:"EUA negociam liberar cerca de 50 navios sancionados para aliviar escassez de petroleiros", d:"Trafigura, Vitol, Mercuria e ADNOC negociam com o Tesouro dos EUA licenças para operar cerca de 50 dos 1.568 navios hoje sob sanção (462 petroleiros), tentando baratear o frete que chegou a quase US$40/barril no trajeto EUA-Ásia. Como as aprovações serão caso a caso, sem isenção geral, continue orçando frete no patamar elevado até confirmação concreta de liberação.", f:"gCaptain (Bloomberg)", u:"https://gcaptain.com/oil-traders-in-talks-with-us-to-get-sanctioned-ships-back-to-sea/", dt:"08/nov"},
+  {s:"comex", c:"int", imp:0, t:"Frete de Fujairah à Índia sobe 377% em outubro, a quase 5x o nível de fevereiro, por efeito Ormuz", d:"O custo de frete de Fujairah (EAU) para a costa oeste da Índia saltou 377% em outubro, a US$7,51/barril (de US$1,57 em fevereiro), segundo a Drewry Maritime Research; o frete Báltico-Índia para petróleo russo subiu de US$8-12 para US$25-30+/barril. Compradores nessas rotas devem reprecificar contratos CIF/FOB e considerar hedge de frete, já que a escalada não dá sinal de arrefecimento.", f:"India Seatrade News (Drewry Maritime Research)", u:"https://indiaseatradenews.com/west-asia-conflict-pushes-crude-oil-shipping-costs-to-nearly-five-times-february-levels/", dt:"10/nov"},
+  {s:"comex", c:"fin", imp:0, t:"Bunker recua em bloco em Roterdã e Singapura na leitura de 10/11, com alívio ligado a Ormuz", d:"Na leitura semanal de 10/11, o HSFO caiu até US$133/t em Roterdã e US$181/t em Singapura, e o Brent recuou a US$93,95/barril, atribuído a sinais de avanço nas negociações EUA-Irã; combustíveis alternativos (LNG/LBM) passaram de prêmio para desconto frente ao LSMGO em motores diesel lentos. Revise agora o mix de combustível da semana — o diferencial entre VLSFO/LSMGO e alternativos mudou de sinal em poucos dias.", f:"Hellenic Shipping News / ENGINE", u:"https://www.hellenicshippingnews.com/fuel-switch-snapshot-gas-fuels-slip-under-lsmgo-for-diesel-ss-engines/", dt:"10/nov"},
+
+  {s:"regulacao", c:"leg", imp:0, t:"Câmara aprova PEC que amplia poder da PRF sobre rodovias, ferrovias e hidrovias federais", d:"A PEC nº 18/2025 foi aprovada e amplia o patrulhamento ostensivo da PRF a rodovias, ferrovias e hidrovias federais, com integração de dados entre forças de segurança; CNT e Setcemg associam a medida ao combate ao roubo de carga e de combustível em corredores logísticos. Mapeie quais corredores passam a ter patrulhamento reforçado para reavaliar risco de seguro de carga e possíveis mudanças de rota/horário nessas vias.", f:"Mundo Logística / Câmara dos Deputados (PEC 18/2025)", u:"https://mundologistica.com.br/noticias/pec-seguranca-publica-transporte-cargas", dt:"05/nov"},
+  {s:"regulacao", c:"leg", imp:0, t:"Secex mantém dumping em aço inox chinês, indonésio e indiano; decisão final sai em 25/11", d:"referência — Pela Circular Secex nº 33, a Secex manteve a conclusão preliminar de dumping e dano no aço inoxidável laminado a quente (NCM 7219 e 7220) da China (margem de 50,1%), Indonésia (25,3%) e Índia (17,9%), sem direitos provisórios. Importadores dessas origens devem provisionar possível direito antidumping definitivo a partir de 25/11/2026 e revisar contratos de fornecimento em andamento antes da decisão.", f:"SMM (Shanghai Metals Market), Circular Secex nº 33", u:"https://news.metal.com/newscontent/103895251-SMM-Stainless-Steel-Flash-Brazil-Issues-Positive-AD-Preliminary-Ruling-on-Asian-Stainless-HRC", dt:"referência"}
+];
+
+const EVENTOS = [
+  {d:"09", m:"nov", n:"Fenatran 2026", l:"São Paulo Expo, São Paulo (SP) · 9 a 13 de novembro · 25º Salão Internacional do Transporte Rodoviário de Carga", tag:"Transporte", now:1, u:"https://www.fenatran.com.br/pt-br/o-evento/sobre-o-evento.html"},
+  {d:"10", m:"nov", n:"Webinário da ANTAQ sobre responsabilidades de terminais de contêineres", l:"14h30 · Tomada de Subsídios SRG nº 06/2026 sobre cargas em trânsito aduaneiro e despacho sobre águas", tag:"Comex", now:1, u:"https://portalcomexbr.com/antaq-abre-discussao-sobre-servicos-e-responsabilidades-dos-terminais-portuarios-de-conteineres/"},
+  {d:"10", m:"nov", n:"BR-101/BR-376 encerram fechamentos noturnos por troca de painéis de mensagem variável", l:"Últimos bloqueios pontuais entre 22h-4h em Joinville, Tijucas do Sul, São José dos Pinhais, Palhoça e Itajaí (Arteris Litoral Sul)", tag:"Transporte", now:1, u:"https://www.correio24horas.com.br/brasil/brs-101-e-376-terao-bloqueios-em-cinco-pontos-durante-novembro-saiba-trechos-1026"},
+  {d:"11", m:"nov", n:"Encontro Estratégico Sindicomis/ACTC sobre IBS/CBS na logística e no comex, com auditores da Receita Federal", l:"Online e gratuito, 10h-12h30 · split payment, créditos tributários e fretes internacionais para agentes de carga, comissárias e NVOCCs", tag:"Comex", now:0, u:"https://sindicomis.com.br/ibs-e-cbs-sindicomis-nacional-e-actc-promovem-encontro-estrategico-com-a-receita-federal/"},
+  {d:"12", m:"nov", n:"Fim da vigência da subvenção ao diesel importado (R$3,52/litro)", l:"Portaria MF nº 3.082/2026 e MP nº 1.391/2026 prorrogaram o benefício · PDL 1010/2026 tenta sustar a portaria antes do vencimento", tag:"Prazo", now:0, u:"https://sindicomis.com.br/diario-oficial-da-uniao-dou-14-10-2026/"},
+  {d:"13", m:"nov", n:"Prazo esperado para proposta dos EUA sobre redução do tarifaço brasileiro", l:"MDIC espera documento indicando setores com possível corte do tarifaço (hoje até 37,5%) ainda nesta semana", tag:"A confirmar", now:0, u:"https://mercadoeconsumo.com.br/04/11/2026/economia/marcio-elias-governo-dos-eua-deve-encaminhar-proposta-sobre-tarifas-ate-a-proxima-semana/"},
+  {d:"13", m:"nov", n:"Prazo final de contribuições — consulta pública sobre arrendamento portuário (Portaria 530/2019)", l:"Ministério de Portos e Aeroportos · propõe limite de 25% do prazo original para prorrogações por reequilíbrio econômico-financeiro", tag:"Prazo", now:0, u:"https://datamarnews.com/noticias/brazil-port-lease-rules-consultation-deadline/"},
+  {d:"15", m:"nov", n:"CMA CGM passa a cobrar sobretaxa de congestionamento em Tema, Freetown e Monrovia para cargas do Brasil", l:"US$200 a US$1.000/contêiner, por data de embarque — origem Brasil e EUA só entram na cobrança nesta data", tag:"Frete", now:0, u:"https://container-news.com/cma-cgm-announces-new-congestion-charges-for-tema-freetown-and-monrovia/"},
+  {d:"15", m:"nov", n:"Vincent Thomas Bridge entra em obras em Long Beach/LA", l:"Pode reduzir a folga de congestionamento no porto após recorde histórico de movimentação em setembro", tag:"Logística", now:0, u:"https://container-news.com/port-of-long-beach-sets-monthly-cargo-record-in-september/"},
+  {d:"16", m:"nov", n:"Prazo final — regularização de débitos de pedágio free flow sem multa", l:"Após essa data, multa de R$195,23 e 5 pontos na CNH por passagem não paga, segundo regra de transição do Contran/Senatran", tag:"Prazo", now:0, u:"https://transportemoderno.com.br/2026/11/05/prazo-para-regularizar-pedagio-free-flow-termina-dia-16/"},
+  {d:"17", m:"nov", n:"Leilão de reserva antecipada Neopanamax — estação seca 2027", l:"270 vagas (36 pacotes) para trânsitos entre 03/01 e 03/04/2027 no Canal do Panamá", tag:"Logística", now:0, u:"https://gcaptain.com/panama-canal-expands-advance-transit-reservations-for-2027-dry-season/"},
+  {d:"20", m:"nov", n:"Prazo-limite das negociações PMA/ILWU Local 26 — risco de greve em LA/Long Beach", l:"Negociações sobre vigilantes de segurança adiadas duas vezes; terminais respondem por 85% da carga de Long Beach e 1/3 da de Los Angeles", tag:"A confirmar", now:0, u:"https://gcaptain.com/la-port-strike-threat-deferred-again-as-labor-talks-drag-on/"},
+  {d:"22", m:"nov", n:"Gemini inicia serviço AE18/SE5 Ásia-Mediterrâneo via Suez", l:"Primeiro navio (Maersk Edirne) sai de Xangai; CEO da Hapag-Lloyd projeta retorno quase total das rotas ao Suez no 1º tri/2027", tag:"Logística", now:0, u:"https://theloadstar.com/new-asia-med-service-from-gemini-signals-full-suez-return-by-q1/"},
+  {d:"23", m:"nov", n:"CIOT torna-se obrigatório para autorização do MDF-e", l:"Ausência do código passa a impedir a emissão do MDF-e em cargas de terceiros · multa de R$10.500 por omissão (Nota Técnica MDF-e 2026.001)", tag:"Prazo", now:0, u:"https://mundologistica.com.br/noticias/mdf-e-sem-ciot-sera-rejeitado-a-partir-de-23-de-novembro"},
+  {d:"24", m:"nov", n:"Leilão de reserva antecipada Panamax-piloto — estação seca 2027", l:"288 vagas (51 pacotes) para trânsitos entre 03/01 e 03/04/2027 no Canal do Panamá", tag:"Logística", now:0, u:"https://gcaptain.com/panama-canal-expands-advance-transit-reservations-for-2027-dry-season/"},
+  {d:"25", m:"nov", n:"Determinação final da Secex — dumping no aço inox laminado a quente (China, Indonésia, Índia)", l:"Circular Secex nº 33 · margens preliminares de 50,1% (China), 25,3% (Indonésia) e 17,9% (Índia), sem direitos provisórios até aqui", tag:"Prazo", now:0, u:"https://news.metal.com/newscontent/103895251-SMM-Stainless-Steel-Flash-Brazil-Issues-Positive-AD-Preliminary-Ruling-on-Asian-Stainless-HRC"},
+  {d:"02", m:"dez", n:"Prazo para contestar país de referência — Circular Secex nº 90/2026 (magnésio metálico)", l:"70 dias corridos a partir do início da revisão (23/9) para contestar os EUA como país de referência de valor normal", tag:"Prazo", now:0, u:"https://atlaspublico.com.br/noticias/secex-inicia-revisao-de-medida-antidumping-sobre-magnesio-801455"},
+  {d:"02", m:"dez", n:"Prazo final para contribuições — consulta ANTAQ sobre terminais de contêineres", l:"Tomada de Subsídios SRG nº 06/2026 · só pelo formulário eletrônico, até 23h59", tag:"Prazo", now:0, u:"https://portalcomexbr.com/antaq-abre-discussao-sobre-servicos-e-responsabilidades-dos-terminais-portuarios-de-conteineres/"},
+  {d:"03", m:"dez", n:"Leilão de 5 terminais da Ferrovia Norte-Sul (Infra S.A.)", l:"Dois terminais de grãos (Porto Nacional e Palmeirante) e três de líquidos em Porto Nacional (TO) · R$91,6 mi em investimentos previstos", tag:"Logística", now:0, u:"https://www.cnnbrasil.com.br/infra/infra-s-a-projeta-concorrencia-em-leilao-de-terminais-da-norte-sul/"},
+  {d:"04", m:"dez", n:"Parecer final do Decom — redeterminação de antidumping do ácido cítrico chinês", l:"Circular Secex nº 69/2026 · foco na exportadora Shandong Ensign Industry", tag:"Prazo", now:0, u:"https://atlaspublico.com.br/noticias/secex-fixa-prazos-e-prorroga-em-seis-meses-redeterminacao-76467"},
+  {d:"06", m:"dez", n:"Prazo para contestar país de referência — Circular Secex nº 91/2026 (telas hexagonais)", l:"70 dias corridos a partir da abertura da investigação de dumping (28/09) para contestar o México como país de referência de valor normal", tag:"Prazo", now:0, u:"https://atlaspublico.com.br/noticias/secex-abre-investigacao-sobre-telas-hexagonais-importadas-89621"},
+  {d:"09", m:"dez", n:"Leilão do Edital Antaq nº 04/2026 — terminal de granéis no Itaqui", l:"Área IQI16 (21.829,92 m²), B3, 14h · capacidade estática de 70 mil t para granéis minerais", tag:"Logística", now:0, u:"https://portalcomexbr.com/edital-para-arrendamento-de-terminal-no-porto-do-itaqui-e-publicado/"},
+  {d:"10", m:"dez", n:"Desligamento total da DI para operações com anuência da Suframa", l:"Migração definitiva para a DUIMP nos tratamentos administrativos I1207 a I1211", tag:"Prazo", now:0, u:"https://sindaspcg.org.br/cad-no-352-26-ref-noticia-siscomex-importacao-no-104-2026-adesao-da-suframa-ao-novo-processo-de-importacao/"},
+  {d:"22", m:"dez", n:"Prazo final de deliberação da MP 1.386/2026 (prorrogação de drawback suspensão)", l:"Permite prorrogar por até 1 ano o drawback suspensão de empresas afetadas pelo tarifaço dos EUA · comissão mista ainda não apresentou parecer", tag:"Prazo", now:0, u:"https://www.congressonacional.leg.br/materias/medidas-provisorias/-/mpv/175562"},
+  {d:"30", m:"dez", n:"EUDR entra em vigor na UE (médias/grandes empresas)", l:"Exige geolocalização da área produtiva e comprovação de ausência de desmatamento pós-2020 para soja, café, carne, óleo de palma, borracha e madeira · micro/pequenas empresas têm até 30/06/27", tag:"Comex", now:0, u:"https://movimentoeconomico.com.br/economia/comercio-exterior/2026/09/24/novas-exigencias-do-mercado-europeu-pressionam-exportadores-do-nordeste/"},
+  {d:"01", m:"jan 27", n:"Início da cobrança efetiva de CBS/IBS na DUIMP", l:"Reforma Tributária do Consumo — fim da tolerância para erro de cadastro de Fundamento Legal/cClassTrib", tag:"Prazo", now:0, u:"https://www.fazcomex.com.br/npi/disponibilizacao-em-producao-das-alteracoes-na-duimp-para-a-reforma-tributaria-do-consumo-cbs-informacoes-complementares/"},
+  {d:"13", m:"abr 27", n:"Intermodal South America 2027", l:"Distrito Anhembi, São Paulo (SP) · 13 a 15 de abril de 2027 · principal feira de logística e comex da região", tag:"Logística", now:0, u:"https://www.intermodal.com.br/"}
+];
+
+const CURSOS = [
+  {i:"SINDICOMIS", n:"Formação de Gestores em OEA", d:"Não reconfirmado nesta edição. Módulo Segurança (10 a 13/11) com inscrições já encerradas; módulo Compliance (24 a 27/11) com inscrições abertas até 20/11, online via Zoom. R$ 800 associados / R$ 950 não associados.", u:"https://sindicomis.com.br/curso-formao-de-gestores-em-oea-outubro-e-novembro/"},
+  {i:"ILOS", n:"Customer Service: Serviço ao Cliente na Logística", d:"Não reconfirmado nesta edição. Online ao vivo, encontros até 17/11, das 18h às 20h30. R$ 1.560 — turma sujeita a confirmação por número mínimo de participantes.", u:"https://cursos.ilos.com.br/cursos/20-10-2026-customer-service-servico-ao-cliente-na-logistica-2026-02/"},
+  {i:"ILOS", n:"Gestão de Custos Logísticos", d:"Não reconfirmado nesta edição. Presencial no Sheraton WTC (São Paulo), 11 e 12/11, 16h de conteúdo com estudos de caso e simulações. R$ 4.950 — aulas não são gravadas.", u:"https://cursos.ilos.com.br/cursos/07-10-2026-gestao-de-custos-logisticos-2026-02/"},
+  {i:"SEST SENAT", n:"Logística Internacional (EAD gratuito)", d:"Não reconfirmado nesta edição. 100% online, 30 horas, gratuito, com 45 dias para conclusão e certificado. Bom para nivelar rapidamente time de operação e conferência.", u:"https://digital.sestsenat.org.br/cursos/logistica-internacional-2"},
+  {i:"Abracomex", n:"Formação em comércio exterior — 10 trilhas", d:"Não reconfirmado nesta edição. EAD, cerca de 360h em seis meses, incluindo Analista de Logística em Comex, Despachante Aduaneiro e Gestão de Operações Portuárias. R$ 150 de matrícula + 8x R$ 280.", u:"https://abracomex.org/cursos-de-formacao/"},
+  {i:"IMAM", n:"Certificação OEA — Operador Econômico Autorizado", d:"Não reconfirmado nesta edição. Sem turma aberta no momento — a página informa que não há data programada, restando apenas a modalidade in-company. Para turma confirmada de OEA, use o SINDICOMIS acima.", u:"https://www.imam.com.br/cursos2/abertos/oea-operador-economico-autorizado/"}
+];
+
+const FONTES = [
+  {i:"📰", n:"Comex do Brasil", d:"Notícias diárias de comex", u:"https://comexdobrasil.com/"},
+  {i:"🧾", n:"Fazcomex", d:"Aduana, NCM e legislação", u:"https://www.fazcomex.com.br/"},
+  {i:"📑", n:"Portal ComexBR", d:"Notícias Siscomex na íntegra", u:"https://portalcomexbr.com/"},
+  {i:"🗂️", n:"SINDASP", d:"Circulares do DOU aduaneiro", u:"https://sindaspcg.org.br/"},
+  {i:"🏷️", n:"SINDICOMIS", d:"DOU diário e cursos de OEA", u:"https://sindicomis.com.br/"},
+  {i:"🧮", n:"Comexdez", d:"Notícias Siscomex e LPCO", u:"https://comexdez.com.br/site/"},
+  {i:"📦", n:"Logweb", d:"Logística e intralogística", u:"https://logweb.com.br/"},
+  {i:"🏭", n:"Tecnologística", d:"Armazenagem e supply chain", u:"https://www.tecnologistica.com.br/br/"},
+  {i:"🌐", n:"Mundo Logística", d:"Gestão e mercado", u:"https://mundologistica.com.br/"},
+  {i:"🚛", n:"Transporte Moderno", d:"Rodoviário e regulação", u:"https://transportemoderno.com.br/"},
+  {i:"🛞", n:"NTC&Logística", d:"Transporte rodoviário de carga", u:"https://www.portalntc.org.br/"},
+  {i:"⚓", n:"Portos e Navios", d:"Portos, navegação e cabotagem", u:"https://www.portosenavios.com.br/noticias"},
+  {i:"🚢", n:"Informativo dos Portos", d:"Portos e terminais brasileiros", u:"https://www.informativodosportos.com.br/"},
+  {i:"🛳️", n:"Guia Marítimo", d:"Portos e navegação", u:"https://www.guiamaritimo.com.br/noticias"},
+  {i:"📊", n:"Balança Comercial — MDIC", d:"Dados oficiais semanais", u:"https://balanca.economia.gov.br/balanca/pg_principal_bc/principais_resultados.html"},
+  {i:"🏛️", n:"Portal Único Siscomex", d:"DUIMP, licenças e RADAR", u:"https://www.gov.br/siscomex/pt-br"},
+  {i:"📉", n:"Drewry WCI", d:"Índice de frete de contêiner", u:"https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry"},
+  {i:"📈", n:"Hellenic Shipping News", d:"Xeneta e índices semanais", u:"https://www.hellenicshippingnews.com/"},
+  {i:"🌊", n:"Container News", d:"Frete marítimo internacional", u:"https://container-news.com/"},
+  {i:"⚡", n:"The Loadstar", d:"Supply chain global", u:"https://theloadstar.com/"},
+  {i:"💦", n:"Splash 247", d:"Shipping e rotas marítimas", u:"https://splash247.com/"},
+  {i:"🧭", n:"gCaptain", d:"Marítimo e índices de frete", u:"https://gcaptain.com/"},
+  {i:"⚙️", n:"Seatrade Maritime", d:"Contêineres e mercado de fretes", u:"https://www.seatrade-maritime.com/"},
+  {i:"💹", n:"Freightos", d:"Índices semanais de frete", u:"https://www.freightos.com/freight-resources/"},
+  {i:"✈️", n:"Air Cargo Week", d:"Carga aérea e índices de frete", u:"https://aircargoweek.com/"},
+  {i:"🔧", n:"Supply Chain Dive", d:"Operação e varejo nos EUA", u:"https://www.supplychaindive.com/"},
+  {i:"🛟", n:"Canal do Panamá (ACP)", d:"Avisos de calado e trânsitos", u:"https://pancanal.com/en/maritime-services/advisory-to-shipping/"},
+  {i:"⚖️", n:"ANTT", d:"Regulação de transporte terrestre", u:"https://www.gov.br/antt/pt-br"},
+  {i:"🚧", n:"ANTAQ", d:"Regulação aquaviária", u:"https://www.gov.br/antaq/pt-br"},
+  {i:"🏢", n:"MDIC", d:"Política de comércio exterior", u:"https://www.gov.br/mdic/pt-br"}
+];
+
+/* ====== RENDER ====== */
+const LBL={nac:"Nacional",int:"Internacional",tec:"Tecnologia",fin:"Finanças",leg:"Legislação",tra:"Transporte",est:"Estoque"};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+function cardHTML(n){
+  return '<article class="card" data-c="'+n.c+'" data-txt="'+esc((n.t+' '+n.d+' '+n.f).toLowerCase())+'">'+
+    '<div class="top"><span class="badge b-'+n.c+'">'+LBL[n.c]+'</span>'+
+      (n.imp?'<span class="imp">● PRIORIDADE</span>':'')+'</div>'+
+    '<h3>'+esc(n.t)+'</h3><p>'+esc(n.d)+'</p>'+
+    '<div class="ft"><span class="src">'+esc(n.f)+' · '+esc(n.dt)+'</span>'+
+      '<a href="'+n.u+'" target="_blank" rel="noopener">Abrir ↗</a></div></article>';
+}
+
+const feed=document.getElementById('feed');
+feed.innerHTML=SECOES.map(s=>{
+  const itens=NOTICIAS.filter(n=>n.s===s.id);
+  if(!itens.length) return '';
+  return '<section data-sec="'+s.id+'"><div class="sh"><span class="ic">'+s.ic+'</span><h2>'+s.nome+
+    '</h2><span class="ct">'+itens.length+' '+(itens.length>1?'itens':'item')+'</span></div>'+
+    '<div class="grid">'+itens.map(cardHTML).join('')+'</div></section>';
+}).join('');
+
+document.getElementById('ag').innerHTML=EVENTOS.map(e=>
+  '<div class="ev'+(e.now?' now':'')+'"><div class="dbox"><div class="dd">'+e.d+'</div><div class="mm">'+e.m+'</div></div>'+
+  '<div class="info"><h4>'+esc(e.n)+'</h4><p>'+esc(e.l)+'</p></div>'+
+  '<span class="tag">'+esc(e.tag)+'</span>'+
+  '<a class="lk" href="'+e.u+'" target="_blank" rel="noopener">site ↗</a></div>').join('');
+
+document.getElementById('cur').innerHTML=CURSOS.map(c=>
+  '<div class="cc"><div class="inst">'+esc(c.i)+'</div><h4>'+esc(c.n)+'</h4><p>'+esc(c.d)+'</p>'+
+  '<a href="'+c.u+'" target="_blank" rel="noopener">Ver detalhes ↗</a></div>').join('');
+
+document.getElementById('fg').innerHTML=FONTES.map(f=>
+  '<a class="fnt" href="'+f.u+'" target="_blank" rel="noopener"><span class="fi">'+f.i+'</span>'+
+  '<span><span class="fn">'+esc(f.n)+'</span><span class="fd">'+esc(f.d)+'</span></span></a>').join('');
+
+/* ====== FILTROS ====== */
+let filtro='all', busca='';
+function aplicar(){
+  document.querySelectorAll('#feed .card').forEach(c=>{
+    const okF = filtro==='all' || c.dataset.c===filtro;
+    const okB = !busca || c.dataset.txt.includes(busca);
+    c.classList.toggle('hide', !(okF&&okB));
+  });
+  let total=0;
+  document.querySelectorAll('#feed section').forEach(s=>{
+    const vis=s.querySelectorAll('.card:not(.hide)').length;
+    total+=vis;
+    s.classList.toggle('hide', vis===0);
+    const ct=s.querySelector('.ct'); if(ct) ct.textContent=vis+(vis>1?' itens':' item');
+  });
+  const ex=document.getElementById('nores');
+  if(total===0){ if(!ex){const d=document.createElement('div');d.id='nores';d.className='empty';
+    d.textContent='Nenhum item encontrado para este filtro.';feed.appendChild(d);} }
+  else if(ex){ ex.remove(); }
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); filtro=b.dataset.f; aplicar();
+}));
+document.getElementById('q').addEventListener('input',e=>{busca=e.target.value.trim().toLowerCase();aplicar();});
+</script>
+</body></html>
